@@ -1,9 +1,6 @@
-"""The Mem0 and TinyFish lines say the same thing wherever a buyer or an agent reads them.
+"""Keep the Mem0 proof on About and in the agent files, off the homepage.
 
-The about page says he wrote 11 guides at Mem0 and ran its team of 13 writers. The
-homepage and the proof line in config.toml (which feeds llms.txt and llms-full.txt) used to
-say only that he managed the team. TinyFish is in the client list, and the AI-companies
-page shows published samples for each company it names, so it shows TinyFish ones too.
+The AI-companies page also links published TinyFish samples from the portfolio.
 """
 import re
 import tomllib
@@ -17,17 +14,16 @@ AI_PAGE = REPO / "content" / "services" / "freelance-technical-writer-for-ai-com
 
 
 class Mem0CopyTests(unittest.TestCase):
-    def test_about_homepage_and_config_agree(self):
+    def test_about_and_config_retain_proof_without_repeating_it_on_homepage(self):
         about = (REPO / "content" / "about.md").read_text(encoding="utf-8")
         home = (REPO / "templates" / "index.html").read_text(encoding="utf-8")
         proof = tomllib.loads((REPO / "config.toml").read_text(encoding="utf-8"))["hire"]["proof"]
         mem0 = next(line for line in proof if "Mem0" in line)
         self.assertIn("At Mem0 I wrote 11 guides", about)
-        for name, text in (("homepage", home), ("config proof", mem0)):
-            with self.subTest(source=name):
-                self.assertIn("At Mem0 I wrote 11 guides and", text)
-                self.assertRegex(text, r"ran its team of 13 writers")
-                self.assertNotIn("managed a team of 13 writers", text)
+        self.assertIn("At Mem0 I wrote 11 guides and", mem0)
+        self.assertIn("ran its team of 13 writers", mem0)
+        self.assertNotIn("For Centus I wrote", home)
+        self.assertNotIn("At Mem0 I wrote 11 guides", home)
 
 
 class TinyFishSampleTests(unittest.TestCase):

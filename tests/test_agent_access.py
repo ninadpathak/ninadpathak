@@ -314,7 +314,7 @@ class BuiltSiteTests(unittest.TestCase):
         main = (OUTPUT / "index.html").read_text(encoding="utf-8").split("<main", 1)[1].split("</main>", 1)[0]
         self.assertIn(HIRE["statement"], main)
         self.assertIn(HIRE["audience"], main)
-        for proof in ('href="/work/centus/"', 'href="/work/mem0/"', "Centus", "Mem0", "Firecrawl"):
+        for proof in ('href="/work/centus/"', 'href="/work/"', "Centus", "Mem0", "Firecrawl"):
             self.assertIn(proof, main)
         self.assertIn(f'>{CONTACT["email"]}</a>', main)
         self.assertIn(f'>{CONTACT["booking_url"]}</a>', main)
