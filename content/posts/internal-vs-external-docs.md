@@ -9,7 +9,7 @@ description: 'Internal vs. external documentation, with a decision table for inc
   architecture, auth and releases: what goes public, what stays private, what splits.'
 slug: internal-vs-external-docs
 status: published
-work_note: "This post is about deciding what goes in the public docs and what stays internal when a subject has both readers. If you'd rather someone else write the public half while your team keeps the private one, that's what I do. I'm Ninad Pathak, a freelance technical writer for AI and developer-tool companies. [Tell me about your docs](/contact/)."
+work_note: "I’m a freelance technical writer. If your support team keeps rewriting the same instructions for customers, [talk to me about documenting that workflow](/services/developer-documentation/)."
 takeaways:
 - Choose internal or external documentation by the reader's task, not by the file's
   technical depth.
@@ -92,6 +92,8 @@ External documentation is what an outside reader needs to use the product: a qui
 Publish what the reader has to install, the first call to make, the response they should see and a link to the next page. A reader should be able to finish that first call without writing to support.
 
 ### Public interfaces and product contracts
+
+For the boundary between a docstring and a public guide, see [where to put code documentation](/articles/code-documentation/).
 
 Publish everything a caller can depend on, such as an endpoint's fields and its error codes, along with limits and the authentication flows you support. The reader needs the request, the response and what happens on failure, and has no use for the list of internal services behind the endpoint.
 

@@ -31,6 +31,12 @@ name = "AI Overviews Checker"
 description = "Check a page with nine sourced structural checks for snippet eligibility and extractability. Runs in your browser and never predicts AI Overview placement."
 
 [[content.tools]]
+slug = "technical-content-brief"
+primary_query = "technical content brief generator"
+name = "Technical Content Brief Generator"
+description = "Build a technical content brief for a product comparison, quickstart or AI search audit. Download the test plan and success metric as Markdown. No signup."
+
+[[content.tools]]
 slug = "ai-crawler-checker"
 primary_query = "ai crawler checker"
 name = "AI Crawler Access Checker"
@@ -119,8 +125,8 @@ title = "Developer Content and DevRel"
 seo_title = "Developer Content and DevRel | Ninad Pathak"
 description = "Developer content and DevRel for readers who check each claim, covering what to publish and who should write it."
 primary_query = "developer content"
-money_page = "/services/"
-hire_note = "My <a href=\"/services/\">technical writing services</a> cover <a href=\"/services/technical-articles/\">technical articles</a> and <a href=\"/services/technical-content-programs/\">technical content programs</a> for developer products."
+money_page = "/services/technical-articles/"
+hire_note = 'I write <a href="/services/technical-articles/">technical articles for engineering blogs</a> and test the examples against your product.'
 tag_matches = ["developer-experience", "devtools", "developer-tools", "developer-marketing", "developer-productivity", "content-strategy", "engineering-culture", "career"]
 
 [[content.categories]]
@@ -264,7 +270,7 @@ url = "/services/technical-tutorials/"
 
 [[hire.offers]]
 name = "Technical articles"
-description = "Comparisons and explainers for engineers who will check the claims."
+description = "Product comparisons and technical explainers with test conditions and sources."
 url = "/services/technical-articles/"
 
 [[hire.offers]]
@@ -278,6 +284,6 @@ description = "A check of documentation for answer structure and AI crawler acce
 url = "/services/ai-ready-documentation-audit/"
 
 [[hire.offers]]
-name = "Technical content programs"
-description = "The topic plan, review process and writer management behind a library of technical articles."
+name = "Technical writing retainer"
+description = "One new guide or rewrite each month, including tested code and a review of an older example."
 url = "/services/technical-content-programs/"

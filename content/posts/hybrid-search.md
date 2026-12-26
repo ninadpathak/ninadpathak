@@ -145,6 +145,8 @@ Hybrid search costs a second index, a second query per request and a fusion step
 
 Engines differ on whether the two queries run in sequence or in parallel, so measure your own. The choice of dense model is its own decision, covered on my vector embeddings page, linked from the section on fusing retrievers.
 
+For local retrieval, [benchmark the vector lookup in the browser](/articles/browser-vector-search/) separately from the time it takes to merge the lists.
+
 ## FAQ
 
 **Should I always use hybrid search for RAG?** Use it as the candidate generator for mixed corpora that combine prose with code, product names and identifiers, and put a reranker after it. On Kapa's 2026 benchmark that pairing scored 0.50, up from 0.41.

@@ -12,7 +12,6 @@ bridges:
   reason: A buyer reads the changelog to see what an upgrade will cost them later.
 - slug: agents-reading-docs
   reason: Fern's logs show what agents fetch from docs, and an agent is now often the first evaluator.
-money_link: true
 date: 2026-04-06
 description: 'Devtools documentation is read before the purchase. This page covers what the 2026 State of Docs survey says buyers do, the four pages they check, and the coding agent that now reads the docs before a person does.'
 status: published
@@ -151,7 +150,7 @@ Start with the quickstart and run every command in it on a clean machine. Then p
 
 The writing can come from the engineers who built the product, and my [writing guide for engineers](/articles/technical-writing-for-engineers/) covers four rules for sentences and paragraphs. The [Stripe engineering blog](/articles/stripe-technical-blog/) works earlier than the docs do, since its posts reach developers before any of them creates an API key.
 
-And if nobody on the team has the time, this is the work I do. My [technical writing services](/services/) cover these pages, and I run the product before I write about it.
+My [technical writing services](/services/) include [testing and rewriting the quickstart](/services/developer-documentation/) against the version your customers install.
 
 ## FAQ
 

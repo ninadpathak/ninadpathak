@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="/static/css/main.css?v=services-boxes-2">
+  <link rel="stylesheet" href="/static/css/main.css?v=brief-1">
   {% block extra_css %}{% endblock %}
 
   <!-- RSS -->
@@ -78,7 +78,7 @@
   <script type="application/ld+json">{{ person_schema | tojson }}</script>
   {% block schema %}{% endblock %}
 </head>
-<body>
+<body data-booking-url="{{ contact.booking_url | e }}" data-contact-email="{{ contact.email | e }}">
 
 <a class="skip-link" href="#main">Skip to content</a>
 
@@ -176,12 +176,13 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="footer-logo">ninad pathak</div>
-        <p class="footer-desc">Freelance technical writing for {{ hire.audience }}, with tested examples, strong opinions, and an actual person behind it.</p>
+        <p class="footer-desc">I write and maintain developer guides for {{ hire.audience }}.</p>
       </div>
 
       <nav class="footer-group" aria-label="Important links">
         <div class="footer-heading">Important links</div>
         <div class="footer-links">
+          <a href="/services/technical-content-programs/" class="footer-link">Monthly retainer</a>
           <a href="/services/" class="footer-link">Services</a>
           <a href="/work/" class="footer-link">Work</a>
           <a href="/portfolio/" class="footer-link">Portfolio</a>
@@ -220,7 +221,7 @@
   </div>
 </footer>
 
-<script src="/static/js/main.js?v=codeblocks-1"></script>
+<script src="/static/js/main.js?v=brief-1"></script>
 
 </body>
 

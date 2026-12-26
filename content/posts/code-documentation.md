@@ -14,20 +14,20 @@ takeaways:
 - Write a docstring for what a function accepts and returns, and generate the reference page from it.
 - Write a guide when the task spans several functions, such as a first setup or a recovery from a failed deploy.
 status: published
-work_note: "Some facts about your code belong in a comment and others in a guide, and this post sorts out which. If the guides are the part nobody on your team has time for, hand them to me. I'm Ninad Pathak, a freelance technical writer, and I run the code before I write about it. [Get in touch](/contact/)."
+work_note: "I’m a freelance technical writer. If your generated reference covers each method but leaves developers guessing how to use them together, [ask me about writing the integration guide](/services/developer-documentation/)."
 slug: code-documentation
 video: code-documentation
 ---
 
 Claude Fable 5.1 was told not to add code comments and added a comment or docstring anyway in 33 of 100 tasks. The count comes from [Shut up and SWE-bench](https://bayes.net/shut-up-and-swe-bench/), a small benchmark Tom Adamczewski published on September 24 out of one frustration: "AIs have such poor judgement for when to write a code comment that I prefer to have them write none at all."
 
-Code documentation is the written material that explains source code, and it has three homes: comments for local reasoning, docstrings and generated reference for contracts, and guides for decisions that cross several parts of a system. The benchmark is an argument about comments, and the post weakens its own no-comments rule when it says of the comments GPT-6 Astra added that "all 6 comments seem legitimate to me".
+Code documentation is the part of [technical documentation](/articles/technical-documentation/) that explains source code, and it has three homes: comments for local reasoning, docstrings and generated reference for contracts, and guides for decisions that cross several parts of a system. The benchmark is an argument about comments, and the post weakens its own no-comments rule when it says of the comments GPT-6 Astra added that "all 6 comments seem legitimate to me".
 
 I believe the measurement and would throw out the rule. Models fill comments with narration of what they just changed, which human teams have always done too, and the fix is the same for both: a comment has to give a reason.
 
 ## What is code documentation?
 
-Code documentation is any text whose job is to help someone read, call or change source code, and it is the part of [technical documentation](/articles/technical-documentation/) that sits closest to the code. The forms differ in who reads them and in what makes them wrong.
+Code documentation is text that helps someone read, call or change source code. The forms differ in who reads them and in what makes them wrong.
 
 | Form | Answers | Reader | Goes stale when |
 | --- | --- | --- | --- |
@@ -119,6 +119,6 @@ Put each fact next to the code or workflow whose change would make it wrong.
 
 Guides are where a [quick start](/articles/quickstart-guide/) or a page from the [technical documentation template](/articles/documentation-template/) lives, and each should link into reference at the point where an exact name becomes necessary. A change that breaks a public contract also owes its callers an entry in the release notes, written from the [release notes template](/articles/release-notes-template/).
 
-Maintaining several forms sounds like duplicated work, and it becomes duplication only when each form repeats the same answer.
+If you’re deciding which guides to maintain alongside the reference, start with the [minimum documentation for your product](/articles/technical-docs/#build-the-smallest-package-that-lets-someone-succeed).
 
 Each form sits beside what makes it wrong, so the forms don't repeat each other: the comment gives the reason, the docstring the contract and the guide the order of steps.

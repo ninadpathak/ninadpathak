@@ -14,6 +14,8 @@ argument: "Developers check claims, so content earns trust by being runnable and
 sections:
   - heading: "What to publish"
     spokes:
+      - tool: technical-content-brief
+        note: "Turn a question from a sales call into a brief with a test an engineer can reproduce."
       - post: stripe-technical-blog
         note: "Shows what the Stripe engineering blog publishes now and why the writing works as an advantage."
       - post: devtools-documentation

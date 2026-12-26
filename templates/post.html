@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block title %}{{ post.title }} | Ninad Pathak{% endblock %}
-{% block description %}{{ post.description }}{% endblock %}
+{% block description %}{{ post.description | e }}{% endblock %}
 {% block canonical %}/articles/{{ post.slug }}/{% endblock %}
 {% block og_type %}article{% endblock %}
-{% block og_title %}{{ post.title }}{% endblock %}
-{% block og_description %}{{ post.description }}{% endblock %}
+{% block og_title %}{{ post.title | e }}{% endblock %}
+{% block og_description %}{{ post.description | e }}{% endblock %}
 {% block og_url %}/articles/{{ post.slug }}/{% endblock %}
 {% block og_image %}{% if post.og_image %}
   <meta property="og:image"       content="{{ post.og_image if post.og_image.startswith("http") else site.url ~ post.og_image }}">
@@ -13,8 +13,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 {% endif %}
-  <meta property="og:image:alt"   content="{{ post.og_image_alt or post.title }}">
+  <meta property="og:image:alt"   content="{{ (post.og_image_alt or post.title) | e }}">
 {% else %}{{ super() }}{% endif %}{% endblock %}
+{% block tw_title %}{{ post.title | e }}{% endblock %}
+{% block tw_desc %}{{ post.description | e }}{% endblock %}
 {% block tw_card %}{% if post.og_image %}summary_large_image{% else %}summary{% endif %}{% endblock %}
 {% block tw_image %}{% if post.og_image %}{{ post.og_image if post.og_image.startswith("http") else site.url ~ post.og_image }}{% else %}{{ site.url }}/static/favicon.png{% endif %}{% endblock %}
 
@@ -210,6 +212,19 @@
       <div class="post-content">
         {{ post.content }}
       </div>
+      {% if post.category %}
+      <aside class="article-task hire-line" aria-label="Try this on your product">
+        {% if post.category.slug == "ai-search-optimization" %}
+        <p>Check a page with the <a href="/ai-overviews-checker/">AI Overviews checker</a>, then <a href="/technical-content-brief/#verify">plan a test of the answer an assistant gives</a>.</p>
+        {% elif post.category.slug == "technical-documentation" %}
+        <p><a href="/technical-content-brief/#start">Build a quickstart brief</a> with a pass condition and a way to measure onboarding.</p>
+        {% elif post.category.slug == "developer-experience" %}
+        <p><a href="/technical-content-brief/">Create a technical brief</a> and download the outline and test plan as Markdown.</p>
+        {% else %}
+        <p><a href="/technical-content-brief/#compare">Make a comparison brief</a> with a repeatable test and a review checklist.</p>
+        {% endif %}
+      </aside>
+      {% endif %}
     </div>
   </div>
 </article>
@@ -235,12 +250,12 @@
   <div class="prose-container">
     <div class="cta-inner">
       <div>
-        <h2 class="cta-title-compact">Work with a freelance technical writer</h2>
-        <p>I'm Ninad Pathak, a freelance technical writer for {{ hire.audience }}: I write <a href="/services/">developer documentation, tutorials and technical articles</a>, and I run the product before I write about it. My <a href="/work/">case studies</a> include 50+ developer guides for Centus that its engineers approved without a revision round.</p>
+        <h2 class="cta-title-compact">Technical writing services</h2>
+        <p>I'm Ninad Pathak, a freelance technical writer for {{ hire.audience }}. I write and maintain <a href="/services/">developer documentation and tutorials</a>. <a href="/work/">View case studies →</a></p>
         {% with hire_line_lead = post.category.post_hire_note if post.category else "" %}{% include "_hire_line.html" %}{% endwith %}
       </div>
       <div class="cta-actions">
-        <a href="{{ contact.booking_url }}" class="btn btn-primary booking-modal-trigger" rel="noopener">Book a Call →</a>
+        <a href="/contact/" class="btn btn-primary">Contact me →</a>
       </div>
     </div>
   </div>

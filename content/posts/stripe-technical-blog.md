@@ -1,5 +1,6 @@
 ---
 category: developer-experience
+money_link: true
 primary_query: stripe engineering blog
 siblings:
 - devtools-documentation
@@ -13,7 +14,7 @@ bridges:
 date: 2026-04-07
 description: 'Where the Stripe engineering blog lives, what it publishes now (its five newest posts are about agents), and why the writing works as an advantage.'
 status: published
-work_note: "Your engineers have the material for an engineering blog and no time to write it. I'm Ninad Pathak, a freelance technical writer, and I write technical articles for AI and developer-tool companies after running the product myself. [Work with me on yours](/services/)."
+work_note: "I’m a freelance technical writer. If your engineers have a design decision worth explaining, [talk to me about writing it up for your engineering blog](/contact/)."
 title: 'Stripe Engineering Blog: How It Became a Competitive Moat'
 updated: '2026-11-17'
 slug: stripe-technical-blog
@@ -105,7 +106,7 @@ Copy the habits that connect the writing to the product.
 
 That combination is the writing work I do for technical companies, and [my work page](/work/) is built around it. AI products add their own requirements, because outputs vary between runs, and the guide to [technical writing for AI products](/articles/writing-for-ai-products/) covers them.
 
-Writing articles of this kind for a company is work I take on, described under [technical articles](/services/technical-articles/).
+My [technical article samples](/services/technical-articles/) include a comparison of browser automation libraries and a guide to agent harnesses.
 
 ## FAQ
 

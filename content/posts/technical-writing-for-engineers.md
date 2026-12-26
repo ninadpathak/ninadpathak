@@ -1,5 +1,6 @@
 ---
 category: developer-experience
+money_link: true
 primary_query: technical writing for engineers
 siblings:
 - stripe-technical-blog
@@ -158,6 +159,8 @@ A page that leads with one task is short, and [the case for shorter documentatio
 An engineer's writing gets read well beyond the repository. The posts on [Stripe's engineering blog](/articles/stripe-technical-blog/) are engineer-written and are read as evidence of how the company builds.
 
 Products built on models are harder to document, since their behaviour has to be described precisely enough to test, which is the problem [writing for AI products](/articles/writing-for-ai-products/) takes up. For a company selling to developers, [devtools documentation](/articles/devtools-documentation/) covers the pages a buyer checks before a trial.
+
+When an engineer has the benchmark results but no time to write up the experiment, I can [turn the results into a technical article](/services/technical-articles/).
 
 Some engineers end up doing this work full time, the move described in [from engineer to technical writer](/articles/engineer-to-writer/).
 

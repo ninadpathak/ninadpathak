@@ -169,4 +169,4 @@ The pieces that make a failure recoverable belong there: a cap on retries per ca
 
 The Claude Code team's [account of its review process](https://claude.dev/blog/solving-code-review-at-anthropic/) from October 15 gives reversibility as a reason a mistake stays cheap. "Everything is reversible", it says, with flags, reverts and staged releases named as the means.
 
-Long sessions add one more source of error, which is state the agent no longer has in view. [AI memory management for LLMs](/articles/ai-memory-management/) deals with that side, and the [wider pattern of agent failures](/articles/ai-agent-failures/) has its own page.
+Long sessions add one more source of error, which is state the agent no longer has in view. [Managing memory across long runs](/articles/ai-memory-management/) deals with that side, and the [wider pattern of agent failures](/articles/ai-agent-failures/) has its own page.

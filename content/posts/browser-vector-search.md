@@ -10,7 +10,7 @@ bridges:
 date: 2026-04-13
 description: 'PGlite vs SQLite-vec for vector search in the browser: how the two engines differ, and what to measure on your own data before you pick one.'
 status: published
-work_note: "I'm Ninad Pathak, a freelance technical writer for AI and developer-tool companies. I write developer documentation, tutorials and technical articles, and I run the product before I write about it. [See how I work](/services/freelance-technical-writer-for-ai-companies/) and tell me what you're shipping."
+work_note: "I’m a freelance technical writer. I test both products on the same workload. [Ask me about a technical comparison](/services/technical-articles/)."
 title: 'PGlite vs SQLite-vec: Vector Search in the Browser'
 updated: '2026-08-17'
 slug: browser-vector-search
@@ -20,6 +20,8 @@ video: browser-vector-search
 [PGlite](https://pglite.dev/docs/) runs Postgres in the browser through WebAssembly, and its separately packaged [pgvector extension](https://pglite.dev/extensions/) adds vector columns and indexes. [SQLite-vec](https://github.com/asg017/sqlite-vec) is a pre-v1 SQLite extension that stores full-precision and quantized vectors in `vec0` tables, and it runs in the browser through WebAssembly too.
 
 **Short answer:** Choose PGlite when you need Postgres features next to your vectors. Choose SQLite-vec when a SQLite runtime fits, and time both on your own vectors in your target browser, because this article doesn't measure which is faster.
+
+Either engine can handle the retrieval step of a [RAG pipeline](/articles/rag/) on the user’s device.
 
 ## The architectural shift to the browser
 

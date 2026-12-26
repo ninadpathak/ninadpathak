@@ -3,12 +3,12 @@ title: "Developer Documentation Writing Services"
 nav_title: "Developer documentation"
 seo_title: "Developer Documentation Writing Services | Ninad Pathak"
 description: "Developer documentation writing services for AI and developer-tool companies: quickstarts, reference and troubleshooting pages, written after I run the product."
-lead: "My developer documentation writing services cover the pages a developer needs to get a first result: the quickstart, the reference and the troubleshooting page. I'm Ninad Pathak, a freelance technical writer, and I run your product before I write about it."
+lead: "I write quickstarts, API references and troubleshooting guides. I test each command and API request against your product."
 service_type: "Developer documentation"
 primary_query: developer documentation writing services
 kind: service
 glyph: book
-card: "Quickstarts, reference and troubleshooting pages, written after I run the product."
+card: "Quickstarts, API reference pages and troubleshooting guides."
 order: 1
 status: published
 proof:
@@ -16,9 +16,13 @@ proof:
     label: "Developer guides I wrote for the Centus blog"
   - value: "0"
     label: "Revision rounds Centus engineers asked for on them"
-  - value: "2"
-    label: "Review rounds at most on any page"
+  - value: "1"
+    label: "Technical review with your engineer"
 ---
+
+## Where to start
+
+Take a question from a support ticket and [build a quickstart brief](/technical-content-brief/#start). If support relies on an internal workaround, I check with your engineer which steps customers can follow themselves.
 
 ## What I write
 
@@ -26,43 +30,15 @@ proof:
 - **Reference pages.** The request, the response and the errors for each endpoint or command, checked against the running product.
 - **Troubleshooting pages.** What a developer sees when something fails, what caused it and what to do next.
 
-## How I write it
+## Technical review
 
-I run every command on the page before it goes to you. A step that fails for me would fail for your reader, so it gets fixed or explained before the draft exists.
+I send your engineer the request I ran and the response I got. If the API behaves differently from the published reference, we check which behavior your team supports before I update the page.
 
-Each step says what the reader should see when it works. That line is what lets a developer, or a coding agent, tell a working step from a broken one.
+For [Centus](/work/centus/) I wrote more than 50 developer guides across ten or more frameworks.
 
-## What you get
+## Keeping examples current
 
-You get pages your engineers can review for accuracy without rewriting them, in your docs format.
-
-## Work you can check
-
-I have no client documentation set I can link in public. The documentation I can show you is on this site, where each page ships with its test:
-
-- The [quick start guide template](/articles/quickstart-guide/), with a filled example run against the GitHub REST API.
-- The guide to [API documentation](/articles/api-documentation/), with a reference entry that a script checks against a running service.
-- The [runbook template](/articles/runbook-template/), tested with a coding agent as the responder.
-
-For [Centus](/work/centus/) I wrote more than 50 developer guides for its blog, and its engineers approved them without a round of revisions.
-
-## How we'd work together
-
-Email [hello@ninadpathak.com](mailto:hello@ninadpathak.com) with the product and the reader, or book a 30-minute call at [https://zcal.co/ninadpathak/meet](https://zcal.co/ninadpathak/meet). This page lists no rate, so ask for a quote with the scope.
-
-1. We talk for 30 minutes about the reader and what the page has to do for them.
-2. You get a written brief and a timeline within 24 hours of that call.
-3. I need a demo account, API keys and an account with real data in it, because I run the product before I write about it.
-4. Once the brief is agreed, the first piece is a paid trial, and we carry on only if you're happy with it.
-5. A draft takes about 5 days from the brief and revisions take 2, so you can publish in one working week.
-6. There are two rounds of review at most.
-7. I deliver in Google Docs or as a Markdown pull request, or in whatever your team uses, and I can load it into your CMS if you'd like.
-
-Once we've worked together for a while, the same cycle comes down to 4 days end to end.
-
-## Related reading
-
-The [technical documentation](/articles/technical-documentation/) topic holds my guides and templates in the order a team does the work. The piece on [how developers judge devtools documentation](/articles/devtools-documentation/) covers what a buyer checks before a trial.
+The [monthly retainer](/services/technical-content-programs/) includes a check of one older example. If a new SDK version breaks existing integrations, I can write the [migration steps for the release](/services/changelogs-and-release-notes/).
 
 ## FAQ
 
@@ -72,7 +48,7 @@ Quickstarts, reference pages and troubleshooting pages for a developer product, 
 
 **Do you need access to the product?**
 
-Yes. I need a demo account, API keys and an account with real data in it, because every command on the page gets run before you see the draft.
+Yes. I use a demo account to test each command before you review it.
 
 **Can you work in our docs repository?**
 

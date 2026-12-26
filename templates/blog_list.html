@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Articles on DevRel, Documentation, and Technical Writing | Ninad Pathak{% endblock %}
-{% block description %}Arguments, tested tutorials, and technical notes on documentation, developer content, and AI engineering by Ninad Pathak.{% endblock %}
+{% block title %}Technical Writing and AI Articles{% if current_page_num > 1 %}, Page {{ current_page_num }}{% endif %} | Ninad Pathak{% endblock %}
+{% block description %}Browse tested tutorials and technical notes on documentation, developer content and AI engineering by Ninad Pathak.{% if current_page_num > 1 %} Archive page {{ current_page_num }}.{% endif %}{% endblock %}
 {% block canonical %}{% if current_page_num > 1 %}/articles/page/{{ current_page_num }}/{% else %}/articles/{% endif %}{% endblock %}
 {% block og_url %}{% if current_page_num > 1 %}/articles/page/{{ current_page_num }}/{% else %}/articles/{% endif %}{% endblock %}
 
@@ -40,6 +40,9 @@
       with the first page of search results. These are my arguments about developer
       content, documentation, and the AI systems I build around them.
     </p>
+    {% if current_page_num == 1 %}
+    <p class="hire-line">Planning your own article? <a href="/technical-content-brief/">Build a technical content brief</a> or <a href="/tools/">check your docs for AI search</a>.</p>
+    {% endif %}
   </div>
 </section>
 

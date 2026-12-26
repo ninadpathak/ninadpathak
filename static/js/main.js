@@ -117,12 +117,8 @@
     triggers.forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
         e.preventDefault();
-        trackEvent('generate_lead', {
-          lead_source: 'booking_modal',
-          link_text: trigger.textContent.trim(),
-          page_path: window.location.pathname
-        });
         openModal();
+        trackEvent('booking_open', {page_path: window.location.pathname});
       });
     });
 
@@ -449,10 +445,19 @@
   // Conversion CTA tracking
   // ----------------------------------------------------------------
   document.addEventListener('click', function (event) {
-    const link = event.target.closest('a.btn, a.arrow-link');
+    const link = event.target.closest('a[href]');
     if (!link || link.classList.contains('booking-modal-trigger')) return;
 
+    // Only send known routes, never a mailto body, form input or URL parameters.
     const destination = link.getAttribute('href');
+    const context = {page_path: window.location.pathname};
+    if (link.protocol === 'mailto:' && link.pathname === document.body.dataset.contactEmail) return trackEvent('email_click', context);
+    if (destination === document.body.dataset.bookingUrl) return trackEvent('booking_click', context);
+    if (link.origin !== window.location.origin) return;
+    if (link.pathname === '/technical-content-brief/') return trackEvent('brief_click', context);
+    if (link.pathname === '/services/technical-content-programs/') return trackEvent('program_click', context);
+
+    if (!link.matches('a.btn, a.arrow-link')) return;
     if (!['/work/', '/portfolio/', '/contact/'].includes(destination)) return;
 
     trackEvent('cta_click', {

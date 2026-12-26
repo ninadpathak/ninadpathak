@@ -172,7 +172,7 @@ That choice comes with two rules. Only the newest row for each subject is embedd
 
 LangGraph's [persistence documentation](https://docs.langchain.com/oss/python/langgraph/persistence) says its layer "gives agents short-term memory through checkpointers and long-term memory through stores". The versioning described here applies to stores, the long-term kind.
 
-Version history is useful only if state survives a restart in a readable form, the subject of the guide to [serializing agent memory between sessions](/articles/memory-serialization/). Deciding what deserves a row at all is covered in [AI memory management for LLMs](/articles/ai-memory-management/).
+Version history is useful only if state survives a restart in a readable form, the subject of the guide to [serializing agent memory between sessions](/articles/memory-serialization/). Deciding what deserves a row at all is covered in [the guide to memory retention](/articles/ai-memory-management/).
 
 ## What does versioning cost?
 

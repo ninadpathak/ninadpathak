@@ -10,7 +10,7 @@ description: Technical documentation best practices come down to one test. Can a
   against FastAPI, Stripe and GitHub docs, with a review card.
 slug: documentation-best-practices
 status: published
-work_note: "This post tests the usual documentation advice against real developer docs, for the team that has read the advice and still isn't sure its pages work. If you'd rather have someone run your product and rewrite the pages that fail, that's what I do. I'm Ninad Pathak, a freelance technical writer for AI and developer-tool companies. [Work with me on it](/services/)."
+work_note: "I’m a freelance technical writer. [Work with me on your developer documentation](/services/developer-documentation/) and I’ll test the steps in your quickstart before I rewrite it."
 takeaways:
 - Give every page one reader task and an observable success state.
 - Put recovery guidance beside the action that can fail.

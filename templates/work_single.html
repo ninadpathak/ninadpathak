@@ -1,7 +1,25 @@
 {% extends "base.html" %}
 
 {% block title %}{{ case.title }} | Ninad Pathak{% endblock %}
-{% block description %}{{ case.summary }}{% endblock %}
+{% block description %}{{ case.summary | e }}{% endblock %}
+{% block og_title %}{{ case.title | e }} | Ninad Pathak{% endblock %}
+{% block og_description %}{{ case.summary | e }}{% endblock %}
+{% block tw_title %}{{ case.title | e }} | Ninad Pathak{% endblock %}
+{% block tw_desc %}{{ case.summary | e }}{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "genre": "Case study",
+  "headline": {{ case.title | tojson }},
+  "description": {{ case.summary | tojson }},
+  "author": {{ person_ref | tojson }},
+  "about": {"@type": "Organization", "name": {{ case.client | tojson }}},
+  "mainEntityOfPage": "{{ site.url }}{{ case.url }}"
+}
+</script>
+{% endblock %}
 {% block canonical %}/work/{{ case.slug }}/{% endblock %}
 {% block og_url %}/work/{{ case.slug }}/{% endblock %}
 
@@ -66,9 +84,9 @@
   <div class="container">
     <div class="cta-inner">
       <div>
-        <h2>Want results like {{ case.client }}'s?</h2>
-        <p>Let's talk about what technically accurate content can do for your product.</p>
-        {% with hire_line_lead = 'My <a href="/services/">technical writing services</a> page lists what I take on.' %}{% include "_hire_line.html" %}{% endwith %}
+        <h2>Work with me</h2>
+        <p>I offer <a href="/services/">technical writing services</a> on a <a href="/services/technical-content-programs/">monthly retainer</a>.</p>
+        {% include "_hire_line.html" %}
       </div>
       <div class="cta-actions">
         <a href="{{ contact.booking_url }}" class="btn btn-primary booking-modal-trigger" rel="noopener">Book a Call →</a>

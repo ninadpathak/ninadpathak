@@ -23,11 +23,13 @@ Radio operators solved the hardest part of voice AI latency, knowing when the ot
 
 A caller on the phone with a voice agent never says "over". The agent has to guess when the caller has finished, and voice AI latency is the time from the caller's last word to the first sound the agent makes, including the time spent on that guess.
 
+The [AI engineering](/articles/ai-engineering/) tradeoff is how long to wait before risking an interruption.
+
 People make the same guess in conversation and make it fast. A [2015 review of turn-taking research](https://pmc.ncbi.nlm.nih.gov/articles/PMC4464110/) puts the usual pause between speakers at around 200 ms, while planning a spoken reply takes over 600 ms, so a listener must be predicting the end of the speaker's turn before the speaker reaches it.
 
 A reply after about 200 ms is what callers are used to from other people, and a voice agent that waits for silence can't reach it.
 
-Below I've laid out the four stages of a voice agent's turn with a time budget you can rerun. The page sits with the other model-serving pages under [AI engineering](/articles/ai-engineering/).
+Below I've laid out the four stages of a voice agent's turn with a time budget you can rerun.
 
 ## What is voice AI latency?
 

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Free {{ tool.name }} | Ninad Pathak{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block canonical %}/{{ tool.slug }}/{% endblock %}
+{% block og_url %}/{{ tool.slug }}/{% endblock %}
+{% block og_title %}Free {{ tool.name }}{% endblock %}
+{% block og_description %}{{ tool.description }}{% endblock %}
+{% block tw_title %}Free {{ tool.name }}{% endblock %}
+{% block tw_desc %}{{ tool.description }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/brief.css">{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["SoftwareApplication", "WebApplication"],
+  "url": "{{ site.url }}/{{ tool.slug }}/",
+  "name": {{ tool.name | tojson }},
+  "description": {{ tool.description | tojson }},
+  "author": {{ person_ref | tojson }},
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <div class="container">
+    {% include "_part_of_hub.html" %}
+    <h1>{{ tool.name }}</h1>
+    <p class="lead">Create a Markdown brief for a comparison, quickstart or documentation audit. It includes an outline, a test plan and a way to measure the result.</p>
+    <p class="hire-line">No signup. Your answers stay in this tab. Use sample data and leave out credentials.</p>
+  </div>
+</section>
+
+<section class="container brief-grid" aria-label="Brief builder">
+  <div>
+    <form id="brief-builder" hidden>
+      <label for="goal">What does your reader need to do?</label>
+      <select id="goal">
+        <option id="compare" value="compare">Compare two options</option>
+        <option id="start" value="start">Get a first working result</option>
+        <option id="verify" value="verify">Verify an AI answer against the docs</option>
+      </select>
+      <label for="reader">Who’s asking?</label>
+      <input id="reader" required maxlength="120" autocomplete="off">
+      <label for="question">What’s their question?</label>
+      <textarea id="question" rows="3" required maxlength="350"></textarea>
+      <label for="check">What would count as a pass?</label>
+      <textarea id="check" rows="2" required maxlength="300"></textarea>
+      <label for="evidence">What can your team show?</label>
+      <select id="evidence">
+        <option value="run">A reproducible product test</option>
+        <option value="docs">Public documentation only</option>
+        <option value="unknown">We still need evidence</option>
+      </select>
+      <div class="hero-actions">
+        <button type="submit" class="btn btn-primary">Build brief →</button>
+        <button type="button" class="btn btn-outline" id="example">Load example</button>
+      </div>
+      <p class="hire-line">Choose a task and load its example, or replace the sample text with your own.</p>
+    </form>
+    <noscript>Enable JavaScript to customize and download the example. You can also copy the outline as it stands.</noscript>
+  </div>
+  <div class="brief-sheet">
+    <h2 class="label" tabindex="-1" id="brief-status" aria-live="polite">Example brief</h2>
+    <div id="brief-output">
+      <h3>Can I retry a timed-out job without creating a duplicate?</h3>
+      <p>Reader: A backend engineer integrating a jobs API</p>
+      <h4>Comparison</h4>
+      <p>Compare retries with the same key and a new key. Record the job IDs and check how many jobs exist after each run.</p>
+      <h4>Review</h4>
+      <p>Ask an engineer to rerun both cases and check the key expiry window in the API reference.</p>
+      <h4>Measure</h4>
+      <p>Count trial accounts that run the example within seven days of reading, out of all trial accounts that read the comparison.</p>
+    </div>
+    <button class="btn btn-outline" id="save-brief" type="button" hidden>Download Markdown ↓</button>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="prose-container post-content">
+    <h2>How the brief works</h2>
+    <p>The generator picks an outline from the reader’s task. The evidence you select determines whether the writer can report a test result or needs to ask for one.</p>
+    <p>It uses fixed templates. It can’t verify a claim or inspect your product.</p>
+    <p>For a comparison, see <a href="/articles/browser-vector-search/">PGlite vs SQLite-vec</a>. For onboarding, use my <a href="/articles/quickstart-guide/">quickstart template</a>.</p>
+    <p>If an assistant gets the answer wrong, check the source with the <a href="/ai-overviews-checker/">AI Overviews checker</a> and <a href="/ai-crawler-checker/">crawler access checker</a>.</p>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Technical writing retainer</h2>
+      <p>I write and update developer guides each month. You can use this brief to describe the first guide.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="/services/technical-content-programs/" class="btn btn-primary">Retainer details →</a>
+      <a href="{{ contact.booking_url }}" class="btn btn-outline booking-modal-trigger" rel="noopener">Discuss the brief</a>
+    </div>
+  </div>
+</section>
+<script defer src="/static/js/brief.js"></script>
+{% endblock %}

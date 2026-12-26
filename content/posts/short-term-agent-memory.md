@@ -36,7 +36,7 @@ Short-term memory is the working state of one run: the instructions, the convers
 
 So short-term memory has a fixed budget, the size of the window. Every tool result and every reply spends from the same window, and how models use a long one is the subject of [the context window guide](/articles/llm-context-windows/).
 
-Anything meant to outlive the run belongs to long-term memory, which has its own decisions about what to write and when to replace it. [Context windows vs memory](/articles/context-windows-vs-memory/) draws that line, and [AI memory management for LLMs](/articles/ai-memory-management/) covers the storage side.
+Anything meant to outlive the run belongs to long-term memory, which has its own decisions about what to write and when to replace it. [Context windows vs memory](/articles/context-windows-vs-memory/) draws that line, and [the guide to managing agent memory](/articles/ai-memory-management/) covers the storage side.
 
 ## What happens when short-term memory fills up?
 

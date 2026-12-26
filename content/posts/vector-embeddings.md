@@ -193,6 +193,8 @@ OpenAI exposes shortening as a `dimensions` parameter and reports that "a text-e
 
 The bge-small model in my run has 384 dimensions, and its model card doesn't mention Matryoshka training. Cutting its vectors to the first 128 values would discard information the model never arranged to keep at the front.
 
+If you need the index to fit on a user’s device, [compare the two browser vector stores](/articles/browser-vector-search/) at the dimensions you plan to ship.
+
 ## What is a binary vector embedding?
 
 A binary vector embedding keeps one bit per dimension, the sign of each float, and compares vectors by counting matching bits. Each vector in the run above shrank from 1,536 bytes to 48, a 32-fold saving.

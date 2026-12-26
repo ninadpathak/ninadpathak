@@ -106,7 +106,7 @@ A voice agent should remember facts the caller would expect a person to remember
 
 On the Realtime API the played part isn't available as text, so the choice is between transcribing the played audio and accepting that long-term notes are built from a transcript with holes. I'd transcribe the played audio for anything a caller will be held to, such as a booking.
 
-Retrieval in a voice call has a time limit a text chat doesn't, since a lookup in the middle of a turn is silence on the line. [Tracing voice agent latency](/articles/voice-agent-latency/) follows where that time goes, and [AI memory management for LLMs](/articles/ai-memory-management/) covers what to store.
+Retrieval in a voice call has a time limit a text chat doesn't, since a lookup in the middle of a turn is silence on the line. [Tracing voice agent latency](/articles/voice-agent-latency/) follows where that time goes, and [the guide to memory writes](/articles/ai-memory-management/) covers what to store.
 
 ## FAQ
 

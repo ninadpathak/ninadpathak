@@ -19,6 +19,7 @@ OUTPUT = ROOT / "output"
 LD_JSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
 TOOLS = (
+    "technical-content-brief",
     "linter",
     "llms-txt-generator",
     "llms-txt-validator",

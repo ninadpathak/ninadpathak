@@ -1,75 +1,62 @@
 ---
-title: "Technical Content Programs"
-nav_title: "Technical content programs"
-seo_title: "Technical Content Programs for Developer Products | Ninad Pathak"
-description: "A technical content program for AI and developer-tool companies: the topic plan, the review process and the writers behind a library of articles."
-lead: "A technical content program is the plan, the review process and the people behind a library of technical articles. I'm Ninad Pathak, a freelance technical writer, and I build and run these programs when one writer is not enough."
-service_type: "Technical content programs"
-primary_query: technical content program
+title: "Technical writing retainer"
+nav_title: "Monthly retainer"
+seo_title: "Technical Writing Retainer for Developer Tools | Ninad Pathak"
+description: "Monthly technical writing for AI and developer-tool teams. One new guide or rewrite, tested code, a technical review and an update to an older example."
+lead: "Each month I write one new guide or rewrite an existing one. I also check an older guide against the current release and fix minor errors."
+service_type: "Technical writing retainer"
+primary_query: technical writing retainer
 kind: service
 glyph: calendar
-card: "The topic plan, review process and writers behind a library of technical articles."
-order: 6
+card: "One guide or rewrite each month, plus a check of an older code sample."
+order: 0
 status: published
 proof:
-  - value: "13"
-    label: "Writers I managed at Mem0"
-  - value: "203K"
-    label: "Monthly visits at LinuxForDevices, up from 487 (Semrush, 2019 to 2022)"
-  - value: "50K"
-    label: "Monthly visits at DelightChat, from zero (Semrush, 2021)"
+  - value: "27"
+    label: "Articles for Firecrawl"
+  - value: "8"
+    label: "Articles for TinyFish"
+  - value: "50+"
+    label: "Developer guides for Centus"
 ---
 
-## What a program covers
+## What you get every month
 
-- **The topic plan.** What to publish and in what order, drawn from what your buyers ask and what people search for.
-- **The review process.** Who checks each draft against the product before it's published.
-- **The writers.** Hiring, vetting and technical review when the work needs more than one person.
+- **Topic and scope.** I review your release notes, support tickets and search queries. I suggest a topic and explain why I’d cover it next.
+- **Draft and code.** I build the example and include the dependency versions, commands and expected output. I send the draft as a Markdown pull request or a Google Doc.
+- **Technical review.** Your engineer reviews the draft and code together. I make the corrections in one revision.
+- **Maintenance.** I rerun one older example. If it needs a full rewrite, I add it to the list of upcoming topics.
 
-## How I plan the topics
+At the end of the month, I send you the links, any issues I found and my recommendation for the next guide.
 
-I start with your customers. Your calls and sales call transcripts tell me what buyers keep asking, and I use Claude and other AI tools to pull those topics together.
+## Example of an SDK migration guide
 
-Then I check search demand in Semrush and put the two lists together. After pages are live, I track them in Google Search Console and adjust the plan.
+Suppose a new SDK retries timed-out requests automatically. A developer using the previous version may already have a retry loop in their application.
 
-## How I run the writing
+I’d run the same request with both versions and log the number of attempts. For an API that supports idempotency keys, I’d also check whether the SDK reuses the key and whether the server creates a duplicate job.
 
-Every piece gets checked against the product before it ships. At Mem0 I hired writers who understood the subject, so drafts were accurate before they reached review.
+The migration guide would show the old and new code, the SDK versions I tested and when it’s safe to remove the retry loop.
 
-## Work you can check
+## What I need from your team
 
-- [Mem0](/work/mem0/): I managed 13 writers and handled hiring, vetting and technical reviews.
-- [LinuxForDevices](/work/linuxfordevices/): monthly visits went from 487 to 203,400 in 15 months, by Semrush's figures for 2019 to 2022.
-- [DelightChat](/work/delightchat/): a program built from zero to 50,000 monthly organic visits in 12 months, by Semrush's figures for 2021.
+We agree on one product area. I need access to a test environment, sample data and one engineer who can review the code.
 
-## How we'd work together
+## Published examples
 
-Email [hello@ninadpathak.com](mailto:hello@ninadpathak.com) with the product and the reader, or book a 30-minute call at [https://zcal.co/ninadpathak/meet](https://zcal.co/ninadpathak/meet). This page lists no rate, so ask for a quote with the scope.
-
-1. We talk for 30 minutes about the reader and what the program has to do for them.
-2. You get a written brief and a timeline within 24 hours of that call.
-3. I need a demo account, API keys and an account with real data in it for each product the articles cover, because I run the product before I write about it.
-4. Once the brief is agreed, the first piece is a paid trial, and we carry on only if you're happy with it.
-5. A draft takes about 5 days from the brief and revisions take 2, so you can publish in one working week.
-6. There are two rounds of review at most.
-7. I deliver in Google Docs or as a Markdown pull request, or in whatever your team uses, and I can load it into your CMS if you'd like.
-
-Once we've worked together for a while, the same cycle comes down to 4 days end to end.
-
-## Related reading
-
-The [developer content](/articles/developer-experience/) topic covers what to publish and who should write it. My page on [documentation ROI](/articles/documentation-velocity/) covers how to measure one document, and the piece on the [Stripe engineering blog](/articles/stripe-technical-blog/) shows a program that worked.
+- [How to set up Firecrawl MCP in Cursor](https://www.firecrawl.dev/blog/firecrawl-mcp-in-cursor)
+- [Playwright vs Puppeteer](https://www.firecrawl.dev/blog/playwright-vs-puppeteer)
+- [Localization guides for Centus](/work/centus/)
 
 ## FAQ
 
-**What is a technical content program?**
+**Do we need to send you a brief each month?**
 
-It's the topic plan, the review process and the writers behind a company's technical articles, run as one system so every piece is checked against the product.
+I recommend a topic each month. If you already have one, you can send me a link or [draft a brief](/technical-content-brief/).
 
-**Do you write the articles or manage writers?**
+**Can we change the topic for an upcoming release?**
 
-Both. I write individual pieces, and I hire and manage writers when the plan needs more than one person.
+Yes. A launch tutorial or migration guide can replace the planned article.
 
-**How do you measure a content program?**
+**How do you measure whether a guide helped?**
 
-I track the pages in Google Search Console after they go live and adjust the plan from what they rank for.
+For a quickstart, we can track how many readers complete their first API call if you collect that event. Without product analytics, I ask support which steps still need an explanation.

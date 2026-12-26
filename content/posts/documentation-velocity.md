@@ -110,7 +110,7 @@ For a company whose buyers are developers, missing documentation also costs sale
 
 And the writing doesn't need a specialist to start. My [guide to writing for engineers](/articles/technical-writing-for-engineers/) covers the rules an engineer can apply to the first page.
 
-Planning and running the articles behind a product is work I take on, described under [technical content programs](/services/technical-content-programs/).
+If you’re measuring time to first API call, I can [test and rewrite the quickstart](/services/developer-documentation/) before you repeat the measurement.
 
 ## FAQ
 

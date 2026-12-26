@@ -1,5 +1,8 @@
 ---
 category: developer-experience
+siblings:
+- technical-writing-for-engineers
+- writing-for-ai-products
 primary_query: engineer to technical writer
 bridges:
 - slug: agent-harnesses
@@ -18,7 +21,7 @@ slug: engineer-to-writer
 
 Moving from engineering to technical writing did not feel like abandoning a technical career. I simply swapped the artifact I shipped.
 
-For years my output was code, and then it became clarity. Plenty of my old instincts as a programmer still help me navigate a tangled documentation project, yet a few of them turned into liabilities the moment I started writing for readers I would never meet.
+For years my output was code, and then it became clarity. Plenty of my old instincts as a programmer still help me navigate a tangled documentation project, yet a few of them turned into liabilities the moment I started writing [developer content](/articles/developer-experience/) for readers I would never meet.
 
 **Short answer:** I kept the engineering habits built around verification, systems thinking, and operational rigor. I dropped the ones that rewarded local optimization and the assumption of shared context.
 
@@ -28,11 +31,13 @@ The job moved me from "it works on my machine" to "a stranger I will never meet 
 
 Engineering taught me to distrust any explanation that has not survived contact with a real environment. That skepticism carries straight into my writing.
 
-When a draft says `npm run build` emits a dist folder with three files, I run it and count the files before the sentence stays. The command that "obviously" works is often the one that prints a deprecation warning the author never saw.
+When a draft promises a particular set of files in `dist`, I run `npm run build` and check each filename. The command that "obviously" works is often the one that prints a deprecation warning the author never saw.
 
 Some of the strongest technical teams bake this mindset into their formal workflows. GitLab treats documentation as a mandatory part of the "definition of done" for any user-facing change.
 
 Their [documentation workflow](https://docs.gitlab.com/development/documentation/workflow/) requires that developers draft the initial docs and that these undergo a technical review before merging. I agree with their stance that generative AI cannot replace the subject matter expertise required for these verification passes.
+
+For [AI product docs](/articles/writing-for-ai-products/), that check includes the model version and the shape of its response.
 
 ## I kept systems thinking and documentation architecture
 
@@ -43,7 +48,7 @@ No single page lives in isolation. Each one sits inside a web of headers, search
 Coupling and cohesion were drilled into me as an engineer, and I now ask the same questions when I lay out a documentation site.
 
 1. Is this section too tightly coupled to a specific version of the UI?
-2. Does this tutorial have high cohesion, or is it trying to teach three unrelated concepts?
+2. Does every step in this tutorial help the reader finish the same task?
 3. What is the upstream dependency for this configuration step?
 4. Where should this logic live so that I don't have to duplicate it in five places?
 
@@ -65,7 +70,7 @@ So I learned to spell out prerequisites I once judged too obvious to mention, li
 
 The "idempotency" of my engineering explanations also had to go. An idempotent operation runs many times and lands on the same result, which is a virtue in code.
 
-Repeating the same idea three different ways on one page only adds noise for a reader. What I needed was a single precise definition I could link back to every time the concept resurfaced, the way a function gets defined once and called everywhere else.
+A reader needs one definition they can find again. What I needed was a single precise definition I could link back to every time the concept resurfaced, the way a function gets defined once and called everywhere else.
 
 ## I kept the instinct to debug the "unhappy path"
 
@@ -119,7 +124,7 @@ Search queries drift, product defaults change, and screenshots rot the instant a
 
 I also hunt for chances to link older posts into newer ones, knitting the site into a network instead of a pile of isolated blog posts.
 
-The guide on [how to write a changelog](/articles/writing-changelogs/) is one example from this site. That post gives me a stable reference point to link from every later piece about developer communication.
+The guide on [writing a changelog entry](/articles/writing-changelogs/) is one example from this site. That post gives me a stable reference point to link from every later piece about developer communication.
 
 Maintenance is not a chore tacked on at the end. Maintenance is how the technical assets you already built hold their value.
 
@@ -144,19 +149,9 @@ If you are looking for this kind of depth for your own team, [my work page](/wor
 
 ## What changed in my day-to-day workflow
 
-Three major shifts stand out from my time in this role.
+If support keeps answering the same question, I look for the missing step on the page. I try onboarding from a new user’s account to see which details the product assumes I already know.
 
-Feedback loops got more legible, for one. A confusing page fails in visible ways: readers leave before finishing the task, and support sees the same missing step again.
-
-Documentation failure is highly observable once you are willing to read the analytics.
-
-Audience empathy was the second shift, moving from a "soft skill" to a core production requirement. An engineer can occasionally ship and stay impatient with a user's missing context.
-
-A technical writer never gets that pass. The job requires approaching onboarding as a first-time user and naming the context the product assumes.
-
-The reach of my work changed too. A feature helps users who find it, while one well-built page can shape how developers understand the product before signup.
-
-I pour my time into durable assets, the changelogs, migration guides, and deep-dive tutorials, because their return compounds for the team over years rather than a single release.
+My work also reaches developers before they sign up. A migration guide can help someone estimate how much code they’d have to change before they try the product.
 
 ## FAQ
 

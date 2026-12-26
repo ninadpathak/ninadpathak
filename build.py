@@ -1014,7 +1014,7 @@ class SiteBuilder:
         """The contact route as one plain sentence, for the text files agents read.
         templates/_hire_line.html is the same sentence with links."""
         contact = self.config["contact"]
-        return (f"Work with me: email {contact['email']}, or book a 30-minute call at "
+        return (f"Email {contact['email']} or book a 30-minute call at "
                 f"{contact['booking_url']}")
 
     def absolute_links(self, markdown_text: str) -> str:
@@ -1248,6 +1248,13 @@ class SiteBuilder:
             tools=self.config["content"].get("tools", []),
         )
 
+    def build_content_brief(self):
+        tool = next(t for t in self.config["content"]["tools"] if t["slug"] == "technical-content-brief")
+        self.render(
+            "technical_content_brief.html", "technical-content-brief/index.html",
+            page=tool["slug"], tool=tool,
+        )
+
     def build_linter(self):
         self.render(
             "linter.html", "linter/index.html",
@@ -1331,6 +1338,7 @@ class SiteBuilder:
             # Drafts render noindex under --drafts and stay out of the sitemap.
             *[(page["url"], "0.9", "monthly", None) for page in service_pages or [] if page["published"]],
             ("/tools/", "0.9", "monthly", None),
+            ("/technical-content-brief/", "0.9", "monthly", None),
             ("/linter/", "0.9", "monthly", None),
             ("/llms-txt-generator/", "0.9", "monthly", None),
             ("/llms-txt-validator/", "0.9", "monthly", None),
@@ -1557,10 +1565,7 @@ class SiteBuilder:
         for page in service_pages:
             lines += section(page["title"], page["url"], page["markdown"])
         lines += section(about.get("title", "About"), "/about/", about.content)
-        # Case studies go in as their one-line summaries with a link, which keeps the
-        # file short. The summaries still quote headline figures, and build_work_pages
-        # reports every case study as having no headline_source yet, so those numbers
-        # rest on the case studies' own word here as they do on /work/.
+        # Link the case studies so readers can inspect the source behind each figure.
         lines += ["## Case studies", ""]
         for case in work_cases:
             lines.append(f"- [{case['client']}: {case['title']}]({base}{case['url']}): {case['summary']}")
@@ -1759,6 +1764,7 @@ class SiteBuilder:
         self.build_contact()
         self.build_services(service_pages)
         self.build_404()
+        self.build_content_brief()
         self.build_linter()
         self.build_tools_index()
         self.build_llms_txt_generator()

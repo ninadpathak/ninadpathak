@@ -23,13 +23,13 @@ updated: '2026-08-17'
 
 OpenAI's [model optimization guide](https://developers.openai.com/api/docs/guides/model-optimization) now carries a notice above its fine-tuning section: "OpenAI is winding down the fine-tuning platform." New users have been shut out of the self-serve platform since May, and eligible existing customers can create training jobs only until January 6, 2027.
 
-For a team that isn't already a fine-tuning customer, the notice removes OpenAI's hosted service from the choice, so the RAG vs fine-tuning decision is worth making again. RAG puts knowledge into the prompt at request time by retrieving it from an index, and fine-tuning puts knowledge into the model's weights by training the model on examples.
+For a team that isn't already a fine-tuning customer, the notice removes OpenAI's hosted service from the choice, so the RAG vs fine-tuning decision is worth making again. [RAG](/articles/rag/) puts knowledge into the prompt at request time by retrieving it from an index, and fine-tuning puts knowledge into the model's weights by training the model on examples.
 
 Developers already have a rule for deciding what gets built in and what gets looked up. [The Twelve-Factor App](https://12factor.net/config) says anything likely to vary between deploys, such as a database URL, is config and has to live outside the code.
 
 I think knowledge splits the same way. A fact that changes often, such as a price, belongs in the RAG index, and a behavior that stays the same, such as always answering in JSON, can be trained into the weights.
 
-I treat RAG as the default and want a specific reason before fine-tuning, which is why this page sits under [RAG](/articles/rag/).
+I treat RAG as the default and want a specific reason before fine-tuning.
 
 ## What is the difference between RAG and fine-tuning?
 

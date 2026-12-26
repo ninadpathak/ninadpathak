@@ -181,15 +181,21 @@ class HubPageTests(BuiltSite):
                 self.assertIn(bridge["hub"], HUBS)
                 self.assertEqual(main.count(f'href="/articles/{bridge["hub"]}/"'), 1, f"{slug} -> {bridge['hub']}")
 
-    def test_money_pages_link_their_hubs_and_three_proof_spokes(self):
+    def test_services_link_up_in_their_body_and_keep_hub_schema(self):
+        retainer = "/services/technical-content-programs/"
+        services = ["/services/"] + [f"/services/{p.stem}/" for p in (ROOT / "content/services").glob("*.md")
+                                     if frontmatter.load(p).get("status") == "published"]
+        for url in services:
+            body = main_of(page(url)).split('<div class="post-content">', 1)[1].split("</section>", 1)[0]
+            with self.subTest(url=url):
+                self.assertNotRegex(body, r'href="/(?:articles|glossary)/')
+                if url == retainer:
+                    self.assertNotIn('href="/services/', body)
+                    self.assertIn('href="/technical-content-brief/', body)
+                else:
+                    self.assertIn(f'href="{retainer}"', body)
         for money in {hub["money_page"] for hub in HUBS.values()}:
-            main = main_of(page(money))
             fed_by = [slug for slug, hub in HUBS.items() if hub["money_page"] == money]
-            for slug in fed_by:
-                self.assertIn(f'href="/articles/{slug}/"', main, f"{money} does not link hub {slug}")
-            spokes = {target for target in re.findall(r'href="/articles/([^/"]+)/"', main)
-                      if target in self.posts and self.posts[target]["category"] in fed_by}
-            self.assertGreaterEqual(len(spokes), 3, f"{money}: {sorted(spokes)}")
             service = next(b for b in schema(page(money)) if b.get("@type") == "Service")
             self.assertEqual(sorted(item["url"] for item in service["subjectOf"]),
                              sorted(f"{BASE}/articles/{slug}/" for slug in fed_by))

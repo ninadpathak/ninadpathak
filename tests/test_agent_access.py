@@ -369,20 +369,34 @@ class BuiltSiteTests(unittest.TestCase):
                 self.assertNotRegex(html, r'"price[A-Za-z]*"')
                 self.assertNotRegex(html, r"(?i)hire me|hire ninad")
 
-    def test_services_page_states_the_contact_route_once_per_place(self):
-        main = self.page("services").split("<main", 1)[1].split("</main>", 1)[0]
-        # The hire line under the H1, the "How we'd work together" section and the CTA band.
-        self.assertEqual(main.count(f'>{CONTACT["email"]}</a>'), 3)
-        for route in SERVICE_ROUTES[1:]:
-            child = self.page(route).split("<main", 1)[1].split("</main>", 1)[0]
+    def test_services_share_one_monthly_offer_and_one_contact_line(self):
+        for route in SERVICE_ROUTES:
+            main = self.page(route).split("<main", 1)[1].split("</main>", 1)[0]
             with self.subTest(route=route):
-                self.assertEqual(child.count(f'>{CONTACT["email"]}</a>'), 3)
+                self.assertEqual(main.count(f'>{CONTACT["email"]}</a>'), 1)
+                self.assertIn(f'>{CONTACT["booking_url"]}</a>', main)
+                self.assertIn('href="/contact/"', main)
+                if route != "services/technical-content-programs":
+                    self.assertIn('href="/services/technical-content-programs/" class="btn btn-primary"', main)
+                else:
+                    self.assertIn("What you get every month", main)
+                    self.assertIn('href="/technical-content-brief/"', main)
 
-    def test_services_page_states_no_pricing_method(self):
-        text = (ROOT / "content/services.md").read_text(encoding="utf-8")
-        self.assertIn("This page lists no rate", text)
-        for phrase in ("I quote each project", "from its scope", "fixed rate"):
-            self.assertNotIn(phrase, text)
+    def test_offer_and_agent_files_keep_commercial_terms_private(self):
+        files = [OUTPUT / route / "index.html" for route in
+                 ("", "about", "work", "portfolio", "contact", "technical-content-brief", *SERVICE_ROUTES)]
+        files.extend(OUTPUT / route / "index.md" for route in SERVICE_ROUTES)
+        files.extend([OUTPUT / "llms.txt", OUTPUT / "llms-full.txt"])
+        for path in files:
+            with self.subTest(file=path):
+                text = path.read_text(encoding="utf-8")
+                self.assertNotRegex(text, r"(?i)paid (trial|test)|90-day|a quote\b|no rate|fixed rate")
+                # Portfolio titles discuss third-party pricing and case studies report client revenue.
+                if path.parent.name in ("work", "portfolio"):
+                    text = text.split('<section class="cta-band', 1)[1].split("</section>", 1)[0]
+                if path.name.startswith("llms"):
+                    text = re.split(r"\n## (?:Work & )?Case [Ss]tudies", text)[0]
+                self.assertNotRegex(text, r"(?i)pricing|\$[0-9]")
 
     def test_one_primary_query_per_money_page(self):
         """The query wording sits in the slug, title, H1, description and first sentence,

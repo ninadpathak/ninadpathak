@@ -1,42 +1,32 @@
 ---
-title: "Scaling Mem0 from 24k to 45k Monthly Visits in 60 Days"
+title: "How I ran Mem0’s team of 13 writers"
 client: "Mem0"
+featured_order: 1
 industry: "AI / Memory Infrastructure"
 duration: "2 Months"
-services: "Operational Content Management, Team Leadership, Workflow Automation"
-summary: "Managed a team of 13 writers and implemented a fully automated content engine for Mem0, increasing organic traffic by 50% within two months of joining."
-hero_metric: "50%"
-hero_metric_label: "Traffic growth in 2 months"
+services: "Editorial strategy, writer management and technical review"
+summary: "I managed the writing team, reviewed drafts and wrote guides on agent memory, retrieval and Claude Code."
+hero_metric: "11"
+hero_metric_label: "Guides with archived bylines"
+headline_source: "The 11 archived guides linked below"
 metrics:
-  - value: "45k"
-    label: "Monthly visits"
   - value: "13"
-    label: "Writers managed"
-  - value: "100%"
-    label: "Operational ownership"
+    label: "Writers I managed"
+  - value: "11"
+    label: "Guides I wrote"
 ---
 
-## Technical content management at scale
+## Editorial and technical review
 
-I joined Mem0 in February 2026 with clear instructions to professionalize the content operation and scale organic traffic. Weekly traffic sat at roughly 6,000 visits when I arrived, totaling 24,000 monthly visits. April data showed that traffic climbed to about 45,000 monthly visits, a 50% increase driven by technical depth and workflow efficiency.
+I hired and vetted writers for Mem0. I needed people who could explain how an agent retrieves a memory and what happens when a cache evicts an entry.
 
-![Mem0 Search Console Growth](/static/images/mem0-growth.png)
+I handled technical reviews and built internal tools to track work across the team. I also automated invoice handling and the handoff between writers and editors.
 
-## Leading a team of 13 writers without technical bottlenecks
+## Writing for different readers
 
-Managing a distributed team of 13 writers required end-to-end operational ownership. I handled hiring, vetting, and technical reviews to ensure every guide met engineering standards. Hiring writers capable of understanding vector embeddings and KV cache eviction ensured that drafts were accurate before they reached the publishing stage. Automation layers simplified the handoff between writers and editors while managing the administrative burden of invoices and resource allocation.
+A developer deciding which memories to keep needs a different answer from someone trying to get Claude Code to remember a preference. I wrote a [comparison of short-term and long-term memory](https://web.archive.org/web/20260307001240/https://mem0.ai/blog/short-term-vs-long-term-memory-in-ai) for the first reader and a [Claude Code setup guide](https://web.archive.org/web/20260307002643/https://mem0.ai/blog/claude-code-memory) for the second.
 
-Operational ownership removed the management tax from the engineering team. Standardized technical reviews ensured that drafts reached production without structural corrections or broken code paths. Results were driven by a data-driven calendar targeting high-intent keywords in the memory infrastructure space.
-
-## Workflow automation as a growth multiplier
-
-Scale fails when it depends on manual follow-ups. My role involved setting up custom internal tools to manage the 13-writer pipeline without technical bottlenecks. Administrative tasks like invoicing and editorial feedback loops were automated to maintain a high publishing velocity. Technical depth remained the primary focus while scaling output across multiple categories.
-
-Management of the content operation included handling editors, invoicing, and resource allocation. Peer-to-peer engineering tones in the content ensured that we reached technical audiences that generic writers cannot replicate. Scaling your technical content program requires a combination of technical vetting, workflow automation, and leadership.
-
-Running a program like this one is work I take on, described on my [technical content programs](/services/technical-content-programs/) page.
-
-## What I wrote there
+## Archived articles
 
 I wrote 11 of the blog's guides. Mem0 later changed the author shown on them or took them down, so each link goes to an archived copy that shows my byline.
 

@@ -17,7 +17,7 @@ Rules, by the numbers the plan gives them (hub-and-spoke plan, 2026-11-17, secti
   L6   a link to a post in another hub is declared under `bridges`
   L7   a post has no more bridges than same-hub links
   L8   a hub declares two or three bridges to hubs that exist
-  L9   a hub links its money page, and the money page links the hub
+  L9   a hub links its service, and each service links to the retainer
   L10  a post flagged `money_link: true` links the money page in its body
   L11  related cards under a post come from its own hub
   L12  a glossary term that shares a slug with an article links that article, and
@@ -409,8 +409,6 @@ def audit(site: Site) -> tuple[list[Finding], dict]:
             money_html = site.page(money)
             if money_html is None:
                 add("error", "L9", f"hub {hub}", f"money page {money} is not built")
-            elif f'href="{url}"' not in main_html(money_html):
-                add("error", "L9", f"hub {hub}", f"money page {money} does not link the hub back")
         lists = [block["mainEntity"].get("itemListElement", []) for block in json_ld(html)
                  if isinstance(block, dict) and block.get("@type") == "CollectionPage"
                  and isinstance(block.get("mainEntity"), dict)]
@@ -424,6 +422,24 @@ def audit(site: Site) -> tuple[list[Finding], dict]:
                 add("error", "spokes", f"hub {hub}", "is incubating and must be noindex and out of the sitemap")
         elif sitemap_paths and url not in sitemap_paths:
             add("error", "spokes", f"hub {hub}", f"{url} is missing from the sitemap")
+
+    # Service pages route readers to the retainer. Keep navigation and proof
+    # links separate from the links in the service description.
+    retainer = "/services/technical-content-programs/"
+    for source in site.services:
+        html = site.page(source)
+        if html is None:
+            add("error", "L9", source, "service page is missing")
+            continue
+        body = main_html(html).partition('<div class="post-content">')[2].partition('</section>')[0]
+        targets = set(re.findall(r'href="(/[^"#?]*)', body))
+        if source != retainer and retainer in site.services and retainer not in targets:
+            add("error", "L9", source, f"missing contextual link to {retainer}")
+        for target in sorted(targets):
+            if target.startswith(("/articles/", "/glossary/")) or (
+                    source == retainer and (target in site.services or target.strip("/") in site.tools)
+                    and target != "/technical-content-brief/"):
+                add("error", "L9", source, f"downward editorial link to {target}")
 
     # --- built spokes: breadcrumb and related cards -------------------------------
     for slug, post in posts.items():

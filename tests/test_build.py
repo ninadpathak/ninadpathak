@@ -374,7 +374,7 @@ class ToolDiscoverabilityTests(unittest.TestCase):
         self.assertEqual(
             inventory,
             {"ai-overviews-checker", "ai-crawler-checker", "llms-txt-validator",
-             "llms-txt-generator", "linter"},
+             "llms-txt-generator", "linter", "technical-content-brief"},
             "a tool was added or removed without updating this test")
 
     def test_projects_yaml_lists_both_llms_txt_tools(self):

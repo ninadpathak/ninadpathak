@@ -68,7 +68,6 @@ def make_site(root: pathlib.Path):
     out = root / "output"
     sitemap = [f"{BASE}/", f"{BASE}/services/"]
     llms = ["# Site", ""]
-    money_links = ""
     for hub in HUBS:
         spokes = "".join(f"      - post: {hub}-{n}\n        note: Context for {n}.\n" for n in range(1, 6))
         bridges = "".join(f"  - hub: {o}\n    text: \"See the [{o} hub](/articles/{o}/) for more.\"\n" for o in others[hub])
@@ -79,7 +78,6 @@ def make_site(root: pathlib.Path):
         (out / "articles" / hub / "index.html").write_text(hub_html(hub))
         sitemap.append(f"{BASE}/articles/{hub}/")
         llms += [f"## Hub {hub}", "", f"- [Hub {hub}]({BASE}/articles/{hub}/): hub"]
-        money_links += f'<a href="/articles/{hub}/">{hub}</a>'
         for n in range(1, 6):
             (root / "content" / "posts" / f"{hub}-{n}.md").write_text(post_source(hub, n))
             (out / "articles" / f"{hub}-{n}").mkdir()
@@ -88,7 +86,7 @@ def make_site(root: pathlib.Path):
             llms.append(f"- [Post {hub} {n}]({BASE}/articles/{hub}-{n}/): post")
         llms.append("")
     (out / "services").mkdir()
-    (out / "services" / "index.html").write_text(f"<html><body><main>{money_links}</main></body></html>")
+    (out / "services" / "index.html").write_text('<html><body><main><div class="post-content"></div></main></body></html>')
     (out / "sitemap.xml").write_text("".join(f"<url><loc>{loc}</loc></url>" for loc in sitemap))
     (out / "llms.txt").write_text("\n".join(llms))
     (out / "_redirects").write_text("/old /articles/alpha/ 301\n/old/ /articles/alpha/ 301\n")
@@ -247,11 +245,25 @@ class HubTests(AuditFixture):
         self.assertRule("L8", "hub alpha: declares 1 bridges")
         self.assertRule("L8", "hub beta: bridge to 'nowhere'")
 
-    def test_l9_money_links_both_ways(self):
+    def test_l9_requires_hub_to_service_and_rejects_downward_copy(self):
         self.edit("output/articles/alpha/index.html", '<a href="/services/">hire</a>', "")
-        self.edit("output/services/index.html", '<a href="/articles/beta/">beta</a>', "")
+        self.edit("output/services/index.html", "</div>", '<a href="/articles/beta/">beta</a></div>')
         self.assertRule("L9", "hub alpha: the built page does not link its money page")
-        self.assertRule("L9", "hub beta: money page /services/ does not link the hub back")
+        self.assertRule("L9", "/services/: downward editorial link to /articles/beta/")
+
+    def test_l9_navigation_cannot_replace_a_contextual_retainer_link(self):
+        target = "/services/technical-content-programs/"
+        page = self.root / "output" / target.strip("/")
+        page.mkdir(parents=True)
+        (page / "index.html").write_text('<main><div class="post-content"></div></main>')
+        service = self.root / "content/services/technical-content-programs.md"
+        service.parent.mkdir(exist_ok=True)
+        service.write_text("---\nstatus: published\nprimary_query: monthly retainer\n---\n")
+        link = f'<a href="{target}">Retainer</a>'
+        self.edit("output/services/index.html", "<main>", f"<main><nav>{link}</nav>")
+        self.assertRule("L9", "/services/: missing contextual link")
+        self.edit("output/services/index.html", "</div>", link + "</div>")
+        self.assertEqual(self.errors("L9"), [])
 
     def test_item_list_count_matches_spokes(self):
         self.edit("output/articles/alpha/index.html", '{"url": "https://example.com/articles/alpha-5/"}', '{"url": "x"}, {"url": "y"}')

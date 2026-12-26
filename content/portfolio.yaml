@@ -111,7 +111,7 @@ entries:
     url: "https://centus.com/blog/javascript-localization"
 
   # AI / Memory
-  - title: "Scaling Mem0 from 30k to 45k Monthly Visits"
+  - title: "How I ran Mem0’s team of 13 writers"
     client: "Mem0"
     category: "AI Systems"
     url: "/work/mem0/"

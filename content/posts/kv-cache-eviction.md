@@ -5,6 +5,9 @@ siblings:
 - llm-inference-optimization
 - time-to-first-token
 - llm-context-windows
+bridges:
+- slug: cloudflare-kv-cache-incident-report
+  reason: The incident report shows how to explain the failure to customers.
 date: 2026-04-15
 description: The KV cache stores each token's keys and values so a model doesn't recompute
   them. How to size it from a model config, what eviction policies keep when it fills,
@@ -20,9 +23,11 @@ On October 26 Cloudflare published [a report](https://blog.cloudflare.com/kv-cac
 
 The KV cache is the memory where a language model keeps the key and value vectors it has computed for every token so far. The cache exists so that generating the next token doesn't require recomputing every earlier token, and the cache grows by a fixed amount with each token in the context.
 
+The [AI engineering](/articles/ai-engineering/) problem here is deciding when it’s safe to reuse that memory.
+
 Cloudflare calls the bug a memory-safety bug, and it reminded me of [Heartbleed](https://en.wikipedia.org/wiki/Heartbleed), the OpenSSL bug disclosed in April 2014. A server with the Heartbleed bug read past the end of a buffer and sent back whatever was in memory there, and in Cloudflare's bug a model read cache pages that still held another customer's prompt.
 
-So this page treats the KV cache the way you'd treat any block of memory: how many bytes it takes, what gets removed when it's full, and which request is allowed to read it. The page belongs with the other model-serving topics under [AI engineering](/articles/ai-engineering/).
+So this page treats the KV cache the way you'd treat any block of memory: how many bytes it takes, what gets removed when it's full, and which request is allowed to read it.
 
 ## What is the KV cache?
 

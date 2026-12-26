@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 
 {% block title %}Work with Ninad Pathak | Contact{% endblock %}
-{% block description %}I write developer documentation, tutorials and technical articles for AI and developer-tool companies. Email hello@ninadpathak.com or book a call.{% endblock %}
+{% block description %}I write and maintain documentation and tutorials for AI and developer-tool companies. Email hello@ninadpathak.com or book a call.{% endblock %}
 {% block og_title %}Work with Ninad Pathak | Contact{% endblock %}
-{% block og_description %}I write developer documentation, tutorials and technical articles for AI and developer-tool companies. Email hello@ninadpathak.com or book a call.{% endblock %}
+{% block og_description %}I write and maintain documentation and tutorials for AI and developer-tool companies. Email hello@ninadpathak.com or book a call.{% endblock %}
 {% block tw_title %}Work with Ninad Pathak | Contact{% endblock %}
-{% block tw_desc %}I write developer documentation, tutorials and technical articles for AI and developer-tool companies. Email hello@ninadpathak.com or book a call.{% endblock %}
+{% block tw_desc %}I write and maintain documentation and tutorials for AI and developer-tool companies. Email hello@ninadpathak.com or book a call.{% endblock %}
 {% block og_image %}
   <meta property="og:image"       content="{{ site.url }}/static/images/diagrams/services/og.png">
   <meta property="og:image:width" content="1200">
@@ -32,75 +32,38 @@
 
 <section class="page-intro">
   <div class="container">
-    <div class="label">Contact</div>
-    <h1>Show me where it breaks.</h1>
-    <p class="lead">
-      I write developer documentation, tutorials and technical articles
-      for {{ hire.audience }}, and the <a href="/services/">services page</a> lists what each covers.
-      Send the product, the reader, and the page that is making people guess.
-    </p>
-    {% include "_hire_line.html" %}
+    <h1>Contact</h1>
+    <p class="lead">I work with AI and developer-tool companies on a <a href="/services/technical-content-programs/">monthly retainer</a>.</p>
   </div>
 </section>
 
 <section>
   <div class="container">
     <div class="contact-layout">
-
-      <!-- Left: info -->
       <div>
         <div class="contact-methods">
           <div>
             <div class="contact-method-label">// Email</div>
-            <a href="mailto:{{ contact.email }}" class="contact-method-val">{{ contact.email }}</a>
-          </div>
-          <div>
-            <div class="contact-method-label">// LinkedIn</div>
-            <a href="{{ contact.linkedin }}" class="contact-method-val" target="_blank" rel="noopener">linkedin.com/in/ninadwrites</a>
-          </div>
-          <div>
-            <div class="contact-method-label">// Twitter / X</div>
-            <a href="{{ contact.twitter }}" class="contact-method-val" target="_blank" rel="noopener">@ninadwrites</a>
-          </div>
-          <div>
-            <div class="contact-method-label">// Response Time</div>
-            <span class="contact-method-val contact-method-val-static">Within 24 hours</span>
+            <a href="mailto:{{ contact.email }}?subject=Ongoing%20technical%20writing&amp;body=Product%20URL%3A%20%0D%0AWriting%20needed%3A%20%0D%0AIntended%20reader%3A%20%0D%0ARelease%20date%20%28optional%29%3A%20" class="contact-method-val">{{ contact.email }}</a>
           </div>
         </div>
-
         <div class="expect-list">
-          <h2>// What to expect on the call</h2>
-          <div class="expect-item">We'll identify the reader decision the page needs to support.</div>
-          <div class="expect-item">I'll ask what evidence, product access, and engineering review exist.</div>
-          <div class="expect-item">I'll tell you if the brief is aimed at the wrong problem.</div>
-          <div class="expect-item">The call is 30 minutes. I won't waste your time.</div>
+          <h2>What to include</h2>
+          <div class="expect-item">A link to your product or documentation</div>
+          <div class="expect-item">What you need written or updated, and who’ll read it</div>
+          <div class="expect-item">The release date, if you have one</div>
         </div>
+        <p class="hire-line">Public links are enough. Please leave out credentials and customer details.</p>
       </div>
-
-      <!-- Right: booking -->
       <div>
         <div class="contact-booking-box">
-          <div class="contact-booking-label">// Book a Call</div>
-          <div class="contact-booking-title">30-minute intro call</div>
-          <p class="contact-booking-desc">
-            Tell me what the product does, who is stuck, and what the existing content
-            gets wrong. That is enough for a useful first conversation.
-          </p>
+          <div class="contact-booking-title">30-minute call</div>
+          <p class="contact-booking-desc">We’ll discuss the first guide, what I’ll need to test it and who can review the code.</p>
           <a href="{{ contact.booking_url }}" class="btn btn-primary btn-block booking-modal-trigger" rel="noopener">
-            Open Booking Calendar →
+            Choose a time →
           </a>
         </div>
-
-        <!-- Who I work best with -->
-        <div class="contact-secondary-box">
-          <div class="contact-method-label contact-subsection-label">// I work best with</div>
-          <div class="expect-item">AI and developer-tool companies whose audience is developers</div>
-          <div class="expect-item">Technical teams willing to let the writer inspect the product</div>
-          <div class="expect-item">Teams willing to trade empty volume for tested work</div>
-          <div class="expect-item">Founders who want a real argument, not consensus dressed as insight</div>
-        </div>
       </div>
-
     </div>
   </div>
 </section>

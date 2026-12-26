@@ -8,8 +8,8 @@
     "sources": "f781ba5132ad9427ee199807a5ed736e71ac9b44d231ae9001ef6bffefed333c"
   },
   "agent-error-handling": {
-    "lastmod": "2026-11-24",
-    "sources": "926dc2ed5078f7b28c4dbe45844d631dec1974b53c5cd286bbb5de0f073cf9f3"
+    "lastmod": "2026-12-12",
+    "sources": "18d6f8781d46ba60669c26895fe5d6cd3bd59688a56f1b0bf7faa0244cb9111f"
   },
   "agent-harnesses": {
     "lastmod": "2026-11-24",
@@ -68,16 +68,16 @@
     "sources": "b3032f9ee1064f5035db276007941e309e2123146904fd917e9b208ce26d6416"
   },
   "api-documentation": {
-    "lastmod": "2026-11-24",
-    "sources": "3aa9346c31556dce422af4b38361768c942547e654e437fbb53a332d556760b8"
+    "lastmod": "2026-12-26",
+    "sources": "3643f15eb832ca28599db939cd382d1242c06c945cfbb470d5728d8b36721243"
   },
   "best-llms-for-coding": {
     "lastmod": "2026-11-18",
     "sources": "1a74753fedafed0a17ac891fe115b2f7837c1d1d3bdf716834923457de253183"
   },
   "browser-vector-search": {
-    "lastmod": "2026-11-17",
-    "sources": "51c17c4c2ee49d693013820de0a2c4401bf1ad55e5243f220f155938307c6bc0"
+    "lastmod": "2026-12-26",
+    "sources": "7dbfea2e7beab9524da809260dba1a14a177ec8d680754a4dc2ec95edf786fe7"
   },
   "chrome-modern-web-guidance-notes": {
     "lastmod": "2026-11-18",
@@ -116,8 +116,8 @@
     "sources": "4180c5083f4ea4153eb89bf67756e6f1743860f5eb08df4764c0267768a96be8"
   },
   "code-documentation": {
-    "lastmod": "2026-11-24",
-    "sources": "43b2e60e3e829039e8edf060ddab26e35ebf8b5810ea6b3d8850a440fcb57bc2"
+    "lastmod": "2026-12-26",
+    "sources": "34d0ccab8675e5c99f576ef6c26cc9a53df976da518213adbb53554f41514335"
   },
   "coding-agent-memory": {
     "lastmod": "2026-11-18",
@@ -148,8 +148,8 @@
     "sources": "f13962f1e912c1c01c26a75d907f877a5b6e5a163ba9009b9d0487bbb44a4972"
   },
   "devtools-documentation": {
-    "lastmod": "2026-11-18",
-    "sources": "21a4efe1e62b6519cce0abaa9b7915d66db73f44a58c53d4e4f0493d30d7942d"
+    "lastmod": "2026-12-26",
+    "sources": "9d8408af4dc4927336cdbc5f145199952f28b129d0f486889d50c0ab098c357e"
   },
   "docker-is-weird-explainer": {
     "lastmod": "2026-11-18",
@@ -172,8 +172,8 @@
     "sources": "ffab9f384153348eec1872d9dfa11f68449be5add774bde6fd9674a84e5741b3"
   },
   "documentation-best-practices": {
-    "lastmod": "2026-11-18",
-    "sources": "2864eba8501deae1a048ebdf3cef526ce46d9ba5c7fe247f229f468e5de0055a"
+    "lastmod": "2026-12-26",
+    "sources": "0a4168046b21f4c6c07d90d057cdf3281c118177c16c8c5e50c6ef01e552d204"
   },
   "documentation-headings": {
     "lastmod": "2026-11-18",
@@ -196,36 +196,36 @@
     "sources": "cb6ba6082fa74f16e2bce78e8e629386b13ebb67fabc7ec6899f0cf422fa72b7"
   },
   "documentation-velocity": {
-    "lastmod": "2026-11-18",
-    "sources": "58e62a51858b0adaed0c977fb601d59532b61f71957a57e6d5fccaf7f343fec1"
+    "lastmod": "2026-12-26",
+    "sources": "2bc00051b28e8631d8d1484c6203bd875b0e49e6bd18b05bbb87991efc309b17"
   },
   "eleven-rejected-essay-drafts": {
     "lastmod": "2026-11-24",
     "sources": "81957405738017c8c959ba22137071a40a08b4dbf241b389b391b671c14f802d"
   },
   "engineer-to-writer": {
-    "lastmod": "2026-11-17",
-    "sources": "f0b2ec6d8e7158eb677e432e02f5c84886a948cfff675c12239acea41aa55879"
+    "lastmod": "2026-12-12",
+    "sources": "2600e85b45b91f2a1d988b23aa0fc9575ac079e89f6f3162a76d9641abada31c"
   },
   "fine-tuning-vs-rag": {
-    "lastmod": "2026-11-18",
-    "sources": "a337f575c1f4294881c06cca37e2ee98a37f027c7d8aeee588a0db8411ee77b1"
+    "lastmod": "2026-12-12",
+    "sources": "c0f3fd5611aaac1ebb0768315a51a2235d825a77838d12e0bb3455a5fff520bc"
   },
   "hybrid-search": {
-    "lastmod": "2026-11-18",
-    "sources": "d64177f5832da29769eb59776349213d0d2e56feed456a332198adca872717df"
+    "lastmod": "2026-12-12",
+    "sources": "dcd5052110703dfaf16364b3bb09c12441cd1afc97603260fd0c81db1c90c3d8"
   },
   "hyperagents-memory": {
     "lastmod": "2026-11-18",
     "sources": "b5a916e4ed18eb243ef07429cb1215593c6ef5d26b21e23b74ce551d7326f42a"
   },
   "internal-vs-external-docs": {
-    "lastmod": "2026-11-18",
-    "sources": "7ea9f64d833d0d6569b44d851d774aa57483f96e47168ab3c8f84038b0d05fbf"
+    "lastmod": "2026-12-26",
+    "sources": "f6c13e2370888f22b9d69ce9a1cf5d0be9207bc51c039ab1a9cca60a863be250"
   },
   "kv-cache-eviction": {
-    "lastmod": "2026-11-18",
-    "sources": "16f2011c696941b861b463e0fbbacd1c52dd5a679dc483c5000f8b84f8d20d46"
+    "lastmod": "2026-12-12",
+    "sources": "090c263a0c945183e8fc5f252524459c05dfa07ce90cbdf3e9fadbdff091505d"
   },
   "lambda-calculus-ai": {
     "lastmod": "2026-11-18",
@@ -268,8 +268,8 @@
     "sources": "03969ee05d45af92f5be93115d522f268c0c1b7c8362d7023211719c539c56d3"
   },
   "memory-versioning": {
-    "lastmod": "2026-11-18",
-    "sources": "19a6d71a8dcdb6a229831baa63de2bcf8cf96cd69869f3a18532f254676850e5"
+    "lastmod": "2026-12-12",
+    "sources": "51df423c0fe14fcbba7c8bb277077dbd0043a5d90d9db05a7be4608cd9cbbd3b"
   },
   "mintlify-llms-txt-benchmark": {
     "lastmod": "2026-11-24",
@@ -344,8 +344,8 @@
     "sources": "18caca5004517289d95eb284a3dda652c7a24a4d3d9a17fed2b795958807c4fe"
   },
   "short-term-agent-memory": {
-    "lastmod": "2026-11-18",
-    "sources": "6eb5ac11c706fc1ac3dbef3c43494f854fe5a4cb86eeff1d9bf987e2cb4832c6"
+    "lastmod": "2026-12-12",
+    "sources": "fd8badf010ba68d601ed558fa41e41a47786939273cde4a78b11d74e6e73f463"
   },
   "shorter-documentation": {
     "lastmod": "2026-11-24",
@@ -356,20 +356,20 @@
     "sources": "e6edebb57ee0d5d0a5dc8d65fb2341fed3d8b5dbe939f6a44527eaf04849d8d2"
   },
   "stripe-technical-blog": {
-    "lastmod": "2026-11-18",
-    "sources": "36b619245dfeef11c541667ad2941b53c7ed5e334d4e363291ef95f733415f91"
+    "lastmod": "2026-12-26",
+    "sources": "8701bba550b7c6b81be05992abeb120afbbeaef326d1d1dfc15ec1916d6ca8f1"
   },
   "technical-docs": {
-    "lastmod": "2026-11-18",
-    "sources": "18663abf9c9dc4a5ebc617dd0e38b8db6f53c71f9314169b6407aaaf9e4750c3"
+    "lastmod": "2026-12-26",
+    "sources": "8d276f2c549e5ee60eea70b150fafb9e94e5858abc8f7cf2093d5f0d7773add3"
   },
   "technical-writing-examples": {
     "lastmod": "2026-11-24",
     "sources": "e5c21e0dbda6aa1a7dd05bd36454a19c28218f24081ab7f6e1ea942b7e68253c"
   },
   "technical-writing-for-engineers": {
-    "lastmod": "2026-11-24",
-    "sources": "e6126e4910e2f82ff8a4a1d1ed86a9a9de53f51aaa583eeb2aa1b2dd0b2fe5d9"
+    "lastmod": "2026-12-26",
+    "sources": "bf975e352c13723c14769841123a9636f92507f73ad0c6c9ba150ac955f1650a"
   },
   "time-to-first-token": {
     "lastmod": "2026-11-18",
@@ -380,20 +380,20 @@
     "sources": "a85cde42fbe3818a00a2289ba7f254e8b9d3bd3064554d3ab86c6d09317feedc"
   },
   "vector-embeddings": {
-    "lastmod": "2026-11-18",
-    "sources": "e2509c6e9d17035fcbf3ad43ab80dab052b5a1e77a165b6adc8ec2baf5344da7"
+    "lastmod": "2026-12-12",
+    "sources": "bc9595c48720a7068d887bd18c03f666b333eb4d38d041f45383c1d0b0877669"
   },
   "vercel-agent-study-by-harness": {
     "lastmod": "2026-11-24",
     "sources": "5e7db737980526cebe71af80e2f62b0ae870fc3e60f320103cdd8ef9c69e60e3"
   },
   "voice-agent-latency": {
-    "lastmod": "2026-11-18",
-    "sources": "7065bfc8194b7d1a6d107fe3826fbcb2a64b18f6ab9c4bdb964652d11201e597"
+    "lastmod": "2026-12-12",
+    "sources": "edcaefcc04212a9b548efc1456cb0c54ef84bf2fb1865b1d715b4552c96bb382"
   },
   "voice-agent-memory": {
-    "lastmod": "2026-11-18",
-    "sources": "3bd504d843c88f4b793751095a999a0729ec06d2356a897c995d5af8fcb3c935"
+    "lastmod": "2026-12-12",
+    "sources": "0c74e113d3a5269bab90f8321894c6ab82987dd273b8591cd90eaaaf4a505917"
   },
   "what-agent-harness-means": {
     "lastmod": "2026-11-18",
@@ -408,12 +408,12 @@
     "sources": "20d879cb034c520b28d118b58af15e1f18ac0873795df079cf52d47727b7275e"
   },
   "writing-changelogs": {
-    "lastmod": "2026-11-18",
-    "sources": "ccba584a5f0c75c179ee14906f3263a9ec148703f21c5f698ef43a0178e1aada"
+    "lastmod": "2026-12-26",
+    "sources": "a30a31ff756f60be40075ef86822280a29e85707a5ee0264bde65c6f924de8c3"
   },
   "writing-for-ai-products": {
-    "lastmod": "2026-11-24",
-    "sources": "cb540281333cba3abea42ad2bb9283dd75691c4b3a0afc7d4a4fd7bef4b3cb04"
+    "lastmod": "2026-12-12",
+    "sources": "cdb5685fbf8ab12822a1690f56d9122ab9a9b9d7f4c7b3fb9464d32959ba2d6b"
   },
   "writing-release-notes": {
     "lastmod": "2026-11-18",
