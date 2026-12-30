@@ -185,30 +185,95 @@
   // Portfolio filter
   // ----------------------------------------------------------------
   document.addEventListener('DOMContentLoaded', function () {
-    const filterGroup = document.getElementById('portfolioFilters');
-    const grid        = document.getElementById('portfolioGrid');
-    if (!filterGroup || !grid) return;
+    const controls = document.getElementById('portfolioFilters');
+    if (!controls) return;
 
-    const items = Array.from(grid.querySelectorAll('.p-item'));
+    const search = document.getElementById('portfolioSearch');
+    const publisher = document.getElementById('portfolioPublisher');
+    const count = document.getElementById('portfolioCount');
+    const reset = document.getElementById('portfolioReset');
+    const back = document.querySelector('.portfolio-back');
+    const topics = Array.from(controls.querySelectorAll('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll('#portfolioGrid .p-item'), item => ({
+      item,
+      text: (item.querySelector('.p-item-client').textContent + ' ' +
+             item.querySelector('.p-item-title').textContent).toLowerCase()
+    }));
+    let topic = 'all';
 
-    filterGroup.addEventListener('click', function (e) {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-
-      // Update active state
-      filterGroup.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      items.forEach(function (item) {
-        if (filter === 'all' || item.getAttribute('data-cat') === filter) {
-          item.hidden = false;
-        } else {
-          item.hidden = true;
+    function render() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/);
+      const totals = { all: 0 };
+      let shown = 0;
+      for (const { item, text } of cards) {
+        const { cat } = item.dataset;
+        const matches = (!publisher.value || item.dataset.publisher === publisher.value) &&
+          terms.every(term => text.includes(term));
+        if (matches) {
+          totals.all++;
+          totals[cat] = (totals[cat] || 0) + 1;
         }
-      });
+        item.hidden = !matches || (topic !== 'all' && topic !== cat);
+        if (!item.hidden) shown++;
+      }
+      for (const button of topics) {
+        const key = button.dataset.filter;
+        button.setAttribute('aria-pressed', String(topic === key));
+        button.querySelector('span').textContent = totals[key] || 0;
+      }
+      count.textContent = shown ? shown + (shown === 1 ? ' result' : ' results') : 'No matches. Try a different search or clear the filters.';
+      reset.hidden = !search.value && !publisher.value && topic === 'all';
+    }
+
+    function update(replace = false) {
+      const url = new URL(location.href);
+      const filters = { topic: topic === 'all' ? '' : topic, publisher: publisher.value, q: search.value };
+      for (const [key, value] of Object.entries(filters)) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) {
+        if (replace) history.replaceState(null, '', url);
+        else history.pushState(null, '', url);
+      }
+      render();
+    }
+
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      const requested = params.get('topic');
+      topic = topics.some(b => b.dataset.filter === requested) ? requested : 'all';
+      publisher.value = params.get('publisher') || '';
+      if (publisher.selectedIndex < 0) publisher.value = '';
+      search.value = params.get('q') || '';
+      render();
+    }
+
+    topics.forEach(button => button.addEventListener('click', () => {
+      topic = button.dataset.filter;
+      update();
+    }));
+    publisher.addEventListener('change', () => update());
+    search.addEventListener('input', () => update(true));
+    reset.addEventListener('click', () => {
+      topic = 'all';
+      publisher.value = '';
+      search.value = '';
+      update();
+      controls.focus();
     });
+    window.addEventListener('popstate', restore);
+    restore();
+    controls.hidden = false;
+    document.querySelector('.portfolio-status').hidden = false;
+
+    // Keep a way back to the controls while browsing a long list.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        back.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
+      });
+      observer.observe(controls);
+    }
   });
 
   // ----------------------------------------------------------------

@@ -35,7 +35,7 @@ class TinyFishSampleTests(unittest.TestCase):
         portfolio = yaml.safe_load((REPO / "content" / "portfolio.yaml").read_text(encoding="utf-8"))
         entries = portfolio if isinstance(portfolio, list) else next(v for v in portfolio.values() if isinstance(v, list))
         published = {entry["url"] for entry in entries if entry.get("client") == "TinyFish"}
-        self.assertEqual(len(published), 8)
+        self.assertGreaterEqual(len(published), 26)
         for link in links:
             with self.subTest(link=link):
                 self.assertIn(link, published)

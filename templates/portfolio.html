@@ -12,11 +12,9 @@
   "author": {{ person_ref | tojson }},
   "mainEntity": {
     "@type": "ItemList",
-    {# Entries with no url have no live page or capture to point at, so the list leaves them out. #}
-    {% set linked = portfolio.entries | selectattr("url") | list %}
-    "numberOfItems": {{ linked | length }},
+    "numberOfItems": {{ portfolio.entries | length }},
     "itemListElement": [
-      {% for item in linked %}
+      {% for item in portfolio.entries %}
       {
         "@type": "ListItem",
         "position": {{ loop.index }},
@@ -40,40 +38,58 @@
 
 {% block content %}
 
-<section class="page-intro">
+<section class="page-intro portfolio-intro">
   <div class="container">
     <div class="label">Portfolio</div>
     <h1>My published work</h1>
-    <p class="lead">Tutorials, guides, and technical articles published for developer companies.</p>
   </div>
 </section>
 
-<section class="section-block section-block-bottom-tight">
+<section class="portfolio-section">
   <div class="container">
-    <!-- FILTERS -->
-    <div class="portfolio-filters" id="portfolioFilters" role="group" aria-label="Filter portfolio by category">
-      <button class="filter-btn active" data-filter="all">All</button>
-      {% set categories = [] %}
-      {% for item in portfolio.entries %}
-        {% if item.category not in categories %}
-          {% set _ = categories.append(item.category) %}
-        {% endif %}
-      {% endfor %}
-      {% for cat in categories %}
-      <button class="filter-btn" data-filter="{{ cat | lower | replace(' ', '-') }}">{{ cat }}</button>
-      {% endfor %}
+    <div id="portfolioFilters" tabindex="-1" hidden>
+      <div class="portfolio-fields">
+        <label>Search
+          <input type="search" id="portfolioSearch" placeholder="Title or publisher" aria-controls="portfolioGrid">
+        </label>
+        <label>Publisher
+          <select id="portfolioPublisher" aria-controls="portfolioGrid">
+            <option value="">All publishers</option>
+            {% for client, entries in portfolio.entries | groupby('client') %}
+            <option value="{{ client | slugify }}">{{ client | e }} ({{ entries | length }})</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div id="topicLabel">Filter by topic</div>
+      <div class="portfolio-filters" role="group" aria-labelledby="topicLabel">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All topics <span>{{ portfolio.entries | length }}</span></button>
+        {% for category, entries in portfolio.entries | groupby('category') %}
+        <button type="button" class="filter-btn" data-filter="{{ category | slugify }}" aria-pressed="false">{{ category | e }} <span>{{ entries | length }}</span></button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="portfolio-status" hidden>
+      <span role="status" id="portfolioCount"></span>
+      <button type="button" id="portfolioReset" hidden>Clear filters</button>
+      <a class="portfolio-back" href="#portfolioFilters" hidden>↑ Filters</a>
     </div>
 
-    <!-- GRID -->
     <div class="portfolio-grid" id="portfolioGrid">
       {% for item in portfolio.entries %}
-      {% set tag = "a" if item.url else "div" %}
-      <{{ tag }} class="p-item"{% if item.url %} href="{{ item.url }}" target="_blank" rel="noopener"{% endif %}
-         data-cat="{{ item.category | lower | replace(' ', '-') }}">
-        <div class="p-item-client">{{ item.client }}{% if not item.url %} · no longer online{% elif item.original_url %} · archived copy{% endif %}</div>
-        <div class="p-item-title">{{ item.title }}</div>
-        <div class="p-item-cat">{{ item.category }}</div>
-      </{{ tag }}>
+      <article class="p-item" data-cat="{{ item.category | slugify }}" data-publisher="{{ item.client | slugify }}">
+        <div class="p-item-client">{{ item.client | e }}{% if item.original_url %} · Archived{% elif item.url.startswith('/') %} · Case study{% endif %}</div>
+        <h2 class="p-item-title">
+          {% set external = item.url.startswith('https://') %}
+          <a href="{{ item.url | e }}"{% if external %} target="_blank" rel="noopener"{% endif %}>{{ item.title | e }} <span aria-hidden="true">{{ '↗' if external else '→' }}</span></a>
+        </h2>
+        <div class="p-item-meta">
+          <span>{{ item.category | e }}</span>
+          {% if item.archive_url %}
+          <a href="{{ item.archive_url | e }}" target="_blank" rel="noopener" aria-label="Original with my byline for {{ item.title | e }}">Original with my byline</a>
+          {% endif %}
+        </div>
+      </article>
       {% endfor %}
     </div>
   </div>
